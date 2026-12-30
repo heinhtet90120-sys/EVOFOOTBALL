@@ -14,6 +14,7 @@ jobs:
     steps:
       - name: Download original release indexes
         run: |
+          set -eux
           mkdir -p indexes
           curl -L --fail --retry 3 "https://github.com/heinhtet90120-sys/EVOFOOTBALL/releases/download/Evo/pc3600_mobile_and.utoc" -o indexes/pc3600_mobile_and.utoc
           curl -L --fail --retry 3 "https://github.com/heinhtet90120-sys/EVOFOOTBALL/releases/download/Evo/pc3611_mobile_and_optional.utoc" -o indexes/pc3611_mobile_and_optional.utoc
