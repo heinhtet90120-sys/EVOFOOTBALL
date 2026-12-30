@@ -1,0 +1,30 @@
+name: Inspect EVOFOOTBALL container indexes
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/evo-inspect-assets.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  collect-indexes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download original release indexes
+        run: |
+          mkdir -p indexes
+          curl -L --fail --retry 3 "https://github.com/heinhtet90120-sys/EVOFOOTBALL/releases/download/Evo/pc3600_mobile_and.utoc" -o indexes/pc3600_mobile_and.utoc
+          curl -L --fail --retry 3 "https://github.com/heinhtet90120-sys/EVOFOOTBALL/releases/download/Evo/pc3611_mobile_and_optional.utoc" -o indexes/pc3611_mobile_and_optional.utoc
+          sha256sum indexes/*
+          file indexes/*
+          xxd -l 96 indexes/pc3600_mobile_and.utoc
+          xxd -l 96 indexes/pc3611_mobile_and_optional.utoc
+      - name: Preserve downloaded indexes as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: evofootball-utoc-indexes
+          path: indexes/
+          if-no-files-found: error
+          retention-days: 7
